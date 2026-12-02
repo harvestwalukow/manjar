@@ -451,6 +451,7 @@ body { min-width: 320px; }
 .seal-hud strong { font-size: clamp(.92rem, 1.55vw, 1.3rem); white-space: nowrap; }
 .level-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; pointer-events: auto; font-size: .82rem; }
 .level-picker ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.level-picker li { flex: none; }
 .level-picker button { display: flex; align-items: center; justify-content: center; gap: 2px; width: clamp(32px, 3vw, 43px); aspect-ratio: 1; border: 1px solid #8b7e71; border-radius: 50%; cursor: pointer; }
 .level-picker button:hover { background: #ffbb5222; }
 .level-picker button[data-status="solved"] { background: #ffb94e; color: #1e150d; border-color: #ffbd59; }
@@ -505,10 +506,8 @@ body { min-width: 320px; }
 }
 @media (max-width: 560px) {
   .room-hud { display: grid; gap: 6px; }
-  .seal-hud { padding: 6px 8px; }
-  .seal-hud { gap: 5px; }
-  .seal-hud ol { gap: 3px; }
-  .seal-hud li { width: 22px; }
+  .seal-hud { padding: 6px 8px; gap: 5px; }
+  .seal-hud .level-picker { flex-basis: 100%; }
   .room-footer { right: 12px; }
   .room-instructions { display: none; }
   [data-slot="dialog-content"].terminal-dialog { padding: 8px; width: calc(100vw - 18px); max-height: calc(100dvh - 18px); }
