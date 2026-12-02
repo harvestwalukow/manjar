@@ -449,11 +449,13 @@ body { min-width: 320px; }
 .seal-hud, .room-score, .room-instructions { background: #17130fed; border: 1px solid #8c725a80; border-radius: 12px; color: #fff1df; }
 .seal-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; padding: 9px 14px; }
 .seal-hud strong { font-size: clamp(.92rem, 1.55vw, 1.3rem); white-space: nowrap; }
-.seal-hud ol { display: flex; align-items: center; gap: 6px; }
-.seal-hud li { display: grid; place-items: center; width: clamp(25px, 2.8vw, 43px); aspect-ratio: 1; border: 1px solid #8b7e71; border-radius: 50%; color: #e3d8ca; }
-.seal-hud li.active { border-color: #ffbd59; color: #ffbd59; box-shadow: 0 0 12px #ffb44655; }
-.seal-hud li[data-status="solved"] { background: #ffb94e; color: #1e150d; border-color: #ffbd59; }
-.seal-hud svg { width: 50%; height: 50%; }
+.level-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; pointer-events: auto; font-size: .82rem; }
+.level-picker ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.level-picker button { display: flex; align-items: center; justify-content: center; gap: 2px; width: clamp(32px, 3vw, 43px); aspect-ratio: 1; border: 1px solid #8b7e71; border-radius: 50%; cursor: pointer; }
+.level-picker button:hover { background: #ffbb5222; }
+.level-picker button[data-status="solved"] { background: #ffb94e; color: #1e150d; border-color: #ffbd59; }
+.level-picker button[aria-current], .level-picker button:focus-visible { outline: 2px solid #ffbd59; outline-offset: 1px; }
+.level-picker svg { width: 12px; height: 12px; }
 .room-score { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); padding: 7px 0; }
 .room-score div { display: grid; gap: 2px; padding-inline: 12px; }
 .room-score div + div { border-left: 1px solid #8c725a80; }
@@ -5203,7 +5205,7 @@ function Confetti() {
     return /* @__PURE__ */ React.createElement("i", { key: index, style });
   }));
 }
-function Answer({ level, record, onSolve, advance }) {
+function Answer({ level, record, onSolve, nextPage, advance }) {
   const [answer, setAnswer] = useState("");
   const [wrong, setWrong] = useState(false);
   const [celebrate, setCelebrate] = useState(false);
@@ -5254,7 +5256,7 @@ function Answer({ level, record, onSolve, advance }) {
       }
     ), /* @__PURE__ */ React.createElement(Button, { type: "submit", size: "lg" }, "Cek Jawaban")), wrong && /* @__PURE__ */ React.createElement(Alert, { id: "answer-error", variant: "destructive", role: "alert" }, /* @__PURE__ */ React.createElement(CircleAlert, null), /* @__PURE__ */ React.createElement(AlertTitle, null, "Akses ditolak"), /* @__PURE__ */ React.createElement(AlertDescription, null, "Belum pas. Cek lagi sandinya, lalu coba lagi.")))));
   }
-  return /* @__PURE__ */ React.createElement("section", { className: "relative flex flex-col gap-4" }, /* @__PURE__ */ React.createElement("div", { className: "answer-success", "data-celebrate": celebrate, role: "status" }, celebrate && /* @__PURE__ */ React.createElement(Confetti, null), /* @__PURE__ */ React.createElement("span", { className: "answer-success-check", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(Check, null)), /* @__PURE__ */ React.createElement("div", { className: "answer-success-copy" }, /* @__PURE__ */ React.createElement("p", null, "Akses diterima"), /* @__PURE__ */ React.createElement("strong", null, "Kunci terbuka!"), /* @__PURE__ */ React.createElement("span", { className: "font-mono" }, level.plaintext)), /* @__PURE__ */ React.createElement("span", { className: "answer-success-score" }, "+", points.format(record.score), " poin")), /* @__PURE__ */ React.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React.createElement("h3", { className: "font-semibold" }, "Cara kerja sandi ini"), /* @__PURE__ */ React.createElement("p", { className: "text-sm leading-relaxed text-muted-foreground" }, level.explanation), /* @__PURE__ */ React.createElement("div", { className: "example-line rounded-md bg-muted p-3" }, /* @__PURE__ */ React.createElement("span", { className: "text-sm font-medium" }, "Contoh menyandikan pesan"), /* @__PURE__ */ React.createElement("strong", { className: "font-mono" }, level.example), /* @__PURE__ */ React.createElement(ArrowRight, { className: "size-4", "aria-label": "menjadi" }), /* @__PURE__ */ React.createElement("strong", { className: "font-mono" }, /* @__PURE__ */ React.createElement(Cipher, { value: level.encryptedExample })))), /* @__PURE__ */ React.createElement(Button, { ref: nextRef, size: "lg", className: "amber-action self-start", onClick: advance }, level === missions[last] ? "Buka pintu keluar" : "Level berikutnya", " ", /* @__PURE__ */ React.createElement(ArrowRight, { "data-icon": "inline-end" })));
+  return /* @__PURE__ */ React.createElement("section", { className: "relative flex flex-col gap-4" }, /* @__PURE__ */ React.createElement("div", { className: "answer-success", "data-celebrate": celebrate, role: "status" }, celebrate && /* @__PURE__ */ React.createElement(Confetti, null), /* @__PURE__ */ React.createElement("span", { className: "answer-success-check", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(Check, null)), /* @__PURE__ */ React.createElement("div", { className: "answer-success-copy" }, /* @__PURE__ */ React.createElement("p", null, "Akses diterima"), /* @__PURE__ */ React.createElement("strong", null, "Kunci terbuka!"), /* @__PURE__ */ React.createElement("span", { className: "font-mono" }, level.plaintext)), /* @__PURE__ */ React.createElement("span", { className: "answer-success-score" }, "+", points.format(record.score), " poin")), /* @__PURE__ */ React.createElement("div", { className: "flex flex-col gap-2" }, /* @__PURE__ */ React.createElement("h3", { className: "font-semibold" }, "Cara kerja sandi ini"), /* @__PURE__ */ React.createElement("p", { className: "text-sm leading-relaxed text-muted-foreground" }, level.explanation), /* @__PURE__ */ React.createElement("div", { className: "example-line rounded-md bg-muted p-3" }, /* @__PURE__ */ React.createElement("span", { className: "text-sm font-medium" }, "Contoh menyandikan pesan"), /* @__PURE__ */ React.createElement("strong", { className: "font-mono" }, level.example), /* @__PURE__ */ React.createElement(ArrowRight, { className: "size-4", "aria-label": "menjadi" }), /* @__PURE__ */ React.createElement("strong", { className: "font-mono" }, /* @__PURE__ */ React.createElement(Cipher, { value: level.encryptedExample })))), /* @__PURE__ */ React.createElement(Button, { ref: nextRef, size: "lg", className: "amber-action self-start", onClick: advance }, nextPage === finish ? "Buka pintu keluar" : "Level berikutnya", " ", /* @__PURE__ */ React.createElement(ArrowRight, { "data-icon": "inline-end" })));
 }
 function Results({ records, score, escaped, onReplay }) {
   const solved = records.filter((record) => record.status === "solved").length;
@@ -5263,31 +5265,40 @@ function Results({ records, score, escaped, onReplay }) {
     return /* @__PURE__ */ React.createElement("li", { key: level.title }, /* @__PURE__ */ React.createElement(Badge, { variant: "outline" }, number(index + 1)), /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("strong", null, level.algorithm, level.type === "caesar" && (level.showKey ? " \xB7 geser " + level.key : " \xB7 cari kunci")), /* @__PURE__ */ React.createElement("p", null, level.explanation)), /* @__PURE__ */ React.createElement(Badge, { variant: record.status === "solved" ? "default" : "secondary" }, record.status === "solved" ? points.format(record.score) + " poin" : "Belum selesai"));
   }))), /* @__PURE__ */ React.createElement(CardFooter, null, /* @__PURE__ */ React.createElement(Button, { size: "lg", onClick: onReplay }, "Main lagi")));
 }
-function MissionView({ page, record, since, score, go, dispatch }) {
+function MissionView({ page, records, since, score, selectLevel, go, dispatch }) {
   const level = missions[page];
-  return /* @__PURE__ */ React.createElement("div", { className: "mission-layout" }, /* @__PURE__ */ React.createElement(Card, { className: "mission-card" }, /* @__PURE__ */ React.createElement(CardHeader, null, /* @__PURE__ */ React.createElement(Badge, { variant: "secondary" }, "Level ", number(page + 1), " / ", number(missions.length)), /* @__PURE__ */ React.createElement(CardTitle, null, /* @__PURE__ */ React.createElement("h1", { tabIndex: -1 }, level.title)), /* @__PURE__ */ React.createElement(CardDescription, null, level.story), /* @__PURE__ */ React.createElement(ScoreStats, { key: page, record, since, total: score })), /* @__PURE__ */ React.createElement(CardContent, { className: "flex flex-col gap-5" }, /* @__PURE__ */ React.createElement("section", { className: "cipher-panel", "aria-label": "Ciphertext" }, /* @__PURE__ */ React.createElement("div", { className: "cipher-label" }, /* @__PURE__ */ React.createElement(LockKeyhole, { "aria-hidden": "true" }), " Pesan sandi"), /* @__PURE__ */ React.createElement("div", { className: "cipher-text", lang: level.type === "pigpen" ? void 0 : "zxx" }, /* @__PURE__ */ React.createElement(Cipher, { value: level.ciphertext }))), level.type === "scytale" && /* @__PURE__ */ React.createElement(ScytaleGrid, { level }), level.type === "rail" && /* @__PURE__ */ React.createElement(RailDiagram, { level }), /* @__PURE__ */ React.createElement(
+  const record = records[page];
+  const nextAfter = records.findIndex((entry, index) => index > page && entry.status === "open");
+  const firstOpen = records.findIndex((entry, index) => index !== page && entry.status === "open");
+  const nextPage = nextAfter !== -1 ? nextAfter : firstOpen !== -1 ? firstOpen : finish;
+  return /* @__PURE__ */ React.createElement("div", { className: "mission-layout" }, /* @__PURE__ */ React.createElement(Card, { className: "mission-card" }, /* @__PURE__ */ React.createElement(CardHeader, null, /* @__PURE__ */ React.createElement(Badge, { variant: "secondary" }, "Level ", number(page + 1), " / ", number(missions.length)), /* @__PURE__ */ React.createElement(CardTitle, null, /* @__PURE__ */ React.createElement("h1", { tabIndex: -1 }, level.title)), /* @__PURE__ */ React.createElement(CardDescription, null, level.story), /* @__PURE__ */ React.createElement(LevelPicker, { page, records, selectLevel }), /* @__PURE__ */ React.createElement(ScoreStats, { key: page, record, since, total: score })), /* @__PURE__ */ React.createElement(CardContent, { className: "flex flex-col gap-5" }, /* @__PURE__ */ React.createElement("section", { className: "cipher-panel", "aria-label": "Ciphertext" }, /* @__PURE__ */ React.createElement("div", { className: "cipher-label" }, /* @__PURE__ */ React.createElement(LockKeyhole, { "aria-hidden": "true" }), " Pesan sandi"), /* @__PURE__ */ React.createElement("div", { className: "cipher-text", lang: level.type === "pigpen" ? void 0 : "zxx" }, /* @__PURE__ */ React.createElement(Cipher, { value: level.ciphertext }))), level.type === "scytale" && /* @__PURE__ */ React.createElement(ScytaleGrid, { level }), level.type === "rail" && /* @__PURE__ */ React.createElement(RailDiagram, { level }), /* @__PURE__ */ React.createElement(
     Answer,
     {
       key: page,
       level,
       record,
       onSolve: () => dispatch({ type: "solve", now: performance.now() }),
-      advance: () => go(page + 1)
+      nextPage,
+      advance: () => go(nextPage)
     }
   ))), /* @__PURE__ */ React.createElement("aside", { key: page, className: "flex min-w-0 flex-col gap-4" }, /* @__PURE__ */ React.createElement(MissionHints, { level, record, onHint: (count) => dispatch({ type: "hint", count, now: performance.now() }) }), /* @__PURE__ */ React.createElement(MissionTools, { level })));
 }
-function RoomHUD({ page, records, since, score }) {
-  return /* @__PURE__ */ React.createElement("div", { className: "room-hud" }, /* @__PURE__ */ React.createElement("section", { className: "seal-hud", "aria-label": "Progres level" }, /* @__PURE__ */ React.createElement("strong", null, "Level ", number(page + 1), " / ", number(missions.length)), /* @__PURE__ */ React.createElement("ol", null, records.map((record, index) => /* @__PURE__ */ React.createElement(
-    "li",
+function LevelPicker({ page, records, selectLevel }) {
+  return /* @__PURE__ */ React.createElement("nav", { className: "level-picker", "aria-label": "Pilih level" }, /* @__PURE__ */ React.createElement("span", null, "Pilih level"), /* @__PURE__ */ React.createElement("ol", null, records.map((record, index) => /* @__PURE__ */ React.createElement("li", { key: index }, /* @__PURE__ */ React.createElement(
+    "button",
     {
-      key: index,
-      className: index === page ? "active" : void 0,
+      type: "button",
       "data-status": record.status,
-      "aria-label": "Level " + (index + 1) + (record.status === "open" ? " belum selesai" : " selesai"),
-      "aria-current": index === page ? "step" : void 0
+      onClick: () => selectLevel(index),
+      "aria-current": index === page ? "step" : void 0,
+      "aria-label": `Level ${index + 1}: ${missions[index].title}, ${record.status === "solved" ? "selesai" : "belum selesai"}`
     },
-    record.status === "solved" ? /* @__PURE__ */ React.createElement(Check, null) : /* @__PURE__ */ React.createElement(LockKeyhole, null)
-  )))), /* @__PURE__ */ React.createElement(ScoreStats, { key: page, record: records[page], since, total: score }));
+    index + 1,
+    record.status === "solved" && /* @__PURE__ */ React.createElement(Check, { "aria-hidden": "true" })
+  )))));
+}
+function RoomHUD({ page, records, since, score, selectLevel }) {
+  return /* @__PURE__ */ React.createElement("div", { className: "room-hud" }, /* @__PURE__ */ React.createElement("section", { className: "seal-hud", "aria-label": "Progres level" }, /* @__PURE__ */ React.createElement("strong", null, "Level ", number(page + 1), " / ", number(missions.length)), /* @__PURE__ */ React.createElement(LevelPicker, { page, records, selectLevel })), /* @__PURE__ */ React.createElement(ScoreStats, { key: page, record: records[page], since, total: score }));
 }
 function TouchMoves({ step }) {
   const directions = [
@@ -5329,9 +5340,10 @@ function App() {
   const escaped = records.every((record) => record.status !== "open");
   const cinematic = atEnd && escaped && has3D && !outroSeen && !matchMedia("(prefers-reduced-motion: reduce)").matches;
   const showResults = atEnd && !cinematic;
+  const selectLevel = (next) => dispatch({ type: "navigate", page: next, now: performance.now() });
   const go = (next) => {
     setPanel("room");
-    dispatch({ type: "navigate", page: next, now: performance.now() });
+    selectLevel(next);
   };
   const reset = () => {
     setPanel("room");
@@ -5364,7 +5376,7 @@ function App() {
     if (cinematic) skipButton.current.focus({ preventScroll: true });
     else if (showResults) document.getElementById("screen-heading").focus({ preventScroll: true });
     else if (!atEnd) roomButton.current.focus({ preventScroll: true });
-  }, [cinematic, showResults, atEnd, page]);
+  }, [cinematic, showResults, atEnd]);
   useEffect(() => {
     if (!cinematic) return;
     function onKey(event) {
@@ -5373,12 +5385,12 @@ function App() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [cinematic]);
-  return /* @__PURE__ */ React.createElement("main", { className: "archive-app", "aria-label": "Cipher Vault" }, /* @__PURE__ */ React.createElement("div", { className: "archive-scene", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("canvas", { ref: canvasRef, className: "archive-canvas" }), /* @__PURE__ */ React.createElement("span", { ref: promptRef, className: "world-prompt", hidden: true })), !atEnd && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(RoomHUD, { page, records, since, score }), has3D && /* @__PURE__ */ React.createElement("div", { className: "reticle", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("div", { className: "room-footer" }, !has3D && /* @__PURE__ */ React.createElement("p", { className: "room-fallback", role: "status" }, "3D tidak tersedia. Kamu masih bisa main lewat terminal."), has3D && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("p", { className: "room-instructions" }, /* @__PURE__ */ React.createElement("kbd", null, "WASD"), " Jalan ", /* @__PURE__ */ React.createElement("kbd", null, "Mouse"), " Lihat sekitar ", /* @__PURE__ */ React.createElement("kbd", null, "E"), " Periksa benda ", /* @__PURE__ */ React.createElement("kbd", null, "Esc"), " Lepas kursor"), /* @__PURE__ */ React.createElement(TouchMoves, { step: (key, held) => archive.current?.step(key, held) })), /* @__PURE__ */ React.createElement("div", { className: "room-actions" }, /* @__PURE__ */ React.createElement(Button, { ref: roomButton, variant: "outline", onClick: () => openPanel("terminal") }, /* @__PURE__ */ React.createElement(Terminal, { "data-icon": "inline-start" }), " Buka Terminal"), /* @__PURE__ */ React.createElement(Button, { variant: "outline", onClick: () => openPanel("clue") }, /* @__PURE__ */ React.createElement(Search, { "data-icon": "inline-start" }), " Lihat petunjuk"), has3D && /* @__PURE__ */ React.createElement(Button, { variant: "outline", size: "icon", "aria-label": "Kembali ke posisi awal", title: "Kembali ke posisi awal", onClick: () => archive.current.resetView() }, /* @__PURE__ */ React.createElement(RotateCcw, null)))), /* @__PURE__ */ React.createElement(Dialog, { open: panel === "terminal", onOpenChange: (open) => {
+  return /* @__PURE__ */ React.createElement("main", { className: "archive-app", "aria-label": "Cipher Vault" }, /* @__PURE__ */ React.createElement("div", { className: "archive-scene", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("canvas", { ref: canvasRef, className: "archive-canvas" }), /* @__PURE__ */ React.createElement("span", { ref: promptRef, className: "world-prompt", hidden: true })), !atEnd && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(RoomHUD, { page, records, since, score, selectLevel }), has3D && /* @__PURE__ */ React.createElement("div", { className: "reticle", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("div", { className: "room-footer" }, !has3D && /* @__PURE__ */ React.createElement("p", { className: "room-fallback", role: "status" }, "3D tidak tersedia. Kamu masih bisa main lewat terminal."), has3D && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("p", { className: "room-instructions" }, /* @__PURE__ */ React.createElement("kbd", null, "WASD"), " Jalan ", /* @__PURE__ */ React.createElement("kbd", null, "Mouse"), " Lihat sekitar ", /* @__PURE__ */ React.createElement("kbd", null, "E"), " Periksa benda ", /* @__PURE__ */ React.createElement("kbd", null, "Esc"), " Lepas kursor"), /* @__PURE__ */ React.createElement(TouchMoves, { step: (key, held) => archive.current?.step(key, held) })), /* @__PURE__ */ React.createElement("div", { className: "room-actions" }, /* @__PURE__ */ React.createElement(Button, { ref: roomButton, variant: "outline", onClick: () => openPanel("terminal") }, /* @__PURE__ */ React.createElement(Terminal, { "data-icon": "inline-start" }), " Buka Terminal"), /* @__PURE__ */ React.createElement(Button, { variant: "outline", onClick: () => openPanel("clue") }, /* @__PURE__ */ React.createElement(Search, { "data-icon": "inline-start" }), " Lihat petunjuk"), has3D && /* @__PURE__ */ React.createElement(Button, { variant: "outline", size: "icon", "aria-label": "Kembali ke posisi awal", title: "Kembali ke posisi awal", onClick: () => archive.current.resetView() }, /* @__PURE__ */ React.createElement(RotateCcw, null)))), /* @__PURE__ */ React.createElement(Dialog, { open: panel === "terminal", onOpenChange: (open) => {
     if (!open) setPanel("room");
   } }, /* @__PURE__ */ React.createElement(DialogContent, { className: "terminal-dialog", onCloseAutoFocus: (event) => {
     event.preventDefault();
     roomButton.current?.focus({ preventScroll: true });
-  } }, /* @__PURE__ */ React.createElement(DialogHeader, { className: "sr-only" }, /* @__PURE__ */ React.createElement(DialogTitle, null, "Terminal sandi"), /* @__PURE__ */ React.createElement(DialogDescription, null, "Tulis pesan aslinya untuk membuka kunci.")), /* @__PURE__ */ React.createElement(MissionView, { page, record: records[page], since, score, go, dispatch }))), /* @__PURE__ */ React.createElement(Dialog, { open: panel === "clue", onOpenChange: (open) => {
+  } }, /* @__PURE__ */ React.createElement(DialogHeader, { className: "sr-only" }, /* @__PURE__ */ React.createElement(DialogTitle, null, "Terminal sandi"), /* @__PURE__ */ React.createElement(DialogDescription, null, "Tulis pesan aslinya untuk membuka kunci.")), /* @__PURE__ */ React.createElement(MissionView, { page, records, since, score, selectLevel, go, dispatch }))), /* @__PURE__ */ React.createElement(Dialog, { open: panel === "clue", onOpenChange: (open) => {
     if (!open) setPanel("room");
   } }, /* @__PURE__ */ React.createElement(DialogContent, { onCloseAutoFocus: (event) => {
     event.preventDefault();
